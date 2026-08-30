@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Çentik UGC Studio</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark">Ç</span>
+        <div>
+          <div class="brand-name">Çentik UGC Studio</div>
+          <div class="brand-sub">Google Flow üretim hattı</div>
+        </div>
+      </div>
+      <div id="statusBadge" class="badge">hazır</div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="run">Üretim</button>
+      <button class="tab" data-tab="assets">Dosyalar</button>
+      <button class="tab" data-tab="settings">Ayarlar</button>
+      <button class="tab" data-tab="selectors">Seçiciler</button>
+      <button class="tab" data-tab="logs">Log</button>
+    </nav>
+
+    <main>
+      <!-- ÜRETİM -->
+      <section class="panel active" id="tab-run">
+        <div class="row gap">
+          <button id="btnStart" class="btn primary">Yeni üretim başlat</button>
+          <button id="btnResume" class="btn">Devam et</button>
+          <button id="btnPause" class="btn ghost">Duraklat</button>
+          <button id="btnStop" class="btn ghost">Durdur</button>
+        </div>
+        <div class="row gap small">
+          <button id="btnOpenFlow" class="chip">Flow'u aç</button>
+          <button id="btnOpenGpt" class="chip">ChatGPT'yi aç</button>
+          <button id="btnAskGpt" class="chip">Takıldım, ChatGPT'ye sor</button>
+          <button id="btnExport" class="chip">Paketi indir</button>
+          <button id="btnReset" class="chip danger">Sıfırla</button>
+        </div>
+
+        <div id="projectLine" class="project"></div>
+
+        <div id="pendingCard" class="card hidden">
+          <div class="card-head">
+            <span id="pendingKind" class="pill">bekliyor</span>
+            <h2 id="pendingTitle">—</h2>
+          </div>
+          <p id="pendingMessage" class="msg"></p>
+          <ul id="pendingDetails" class="details"></ul>
+          <div id="pendingBody" class="body hidden"></div>
+          <div id="pendingCopy" class="copies"></div>
+          <div id="pendingInputWrap" class="hidden">
+            <label id="pendingInputLabel" for="pendingInput">Not</label>
+            <textarea id="pendingInput" rows="2" placeholder="Kısa açıklama"></textarea>
+          </div>
+          <div id="pendingActions" class="actions"></div>
+          <details id="diagnosisWrap" class="diagnosis hidden">
+            <summary>ChatGPT teşhisi</summary>
+            <pre id="diagnosisText"></pre>
+          </details>
+        </div>
+
+        <h3 class="section-title">Adımlar</h3>
+        <ol id="stepList" class="steps"></ol>
+
+        <div id="shotBoard" class="shots"></div>
+      </section>
+
+      <!-- DOSYALAR -->
+      <section class="panel" id="tab-assets">
+        <p class="hint">
+          Buraya eklediğin dosyalar kaydedilir ve <b>her yeni projede</b> Flow'a otomatik yüklenir.
+          Çentik Stamp fotoğrafı, logo, karakter referansı ve kafe fotoğrafları için kullan.
+        </p>
+        <div class="row gap">
+          <input type="file" id="fileInput" multiple />
+          <button id="btnUploadNow" class="btn">Şimdi Flow'a yükle</button>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="autoUploadAssets" />
+          Her projede otomatik yükle
+        </label>
+        <div id="assetList" class="assets"></div>
+      </section>
+
+      <!-- AYARLAR -->
+      <section class="panel" id="tab-settings">
+        <h3 class="section-title">Kaynak dokümanlar</h3>
+        <label>Brief dokümanı (Çentik nedir)</label>
+        <input type="text" id="briefDocUrl" placeholder="https://docs.google.com/document/d/..." />
+        <label>Prompt standardı dokümanı (üretim kuralları)</label>
+        <input type="text" id="guideDocUrl" placeholder="https://docs.google.com/document/d/..." />
+
+        <h3 class="section-title">Ajan ayarları (Flow)</h3>
+        <label>Üretmeden önce onay</label>
+        <select id="approval">
+          <option value="always">Her zaman (önerilen)</option>
+          <option value="never">Hiçbir zaman</option>
+        </select>
+        <div class="grid2">
+          <div>
+            <label>Görüntü oranı</label>
+            <select id="imageRatio">
+              <option>9:16</option><option>16:9</option><option>4:3</option><option>1:1</option><option>3:4</option>
+            </select>
+          </div>
+          <div>
+            <label>Görüntü adedi</label>
+            <select id="imageCount"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          </div>
+        </div>
+        <label>Görüntü modeli</label>
+        <input type="text" id="imageModel" />
+        <div class="grid2">
+          <div>
+            <label>Video oranı</label>
+            <select id="videoRatio"><option>9:16</option><option>16:9</option></select>
+          </div>
+          <div>
+            <label>Video adedi</label>
+            <select id="videoCount"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          </div>
+        </div>
+        <label>Video modeli</label>
+        <input type="text" id="videoModel" />
+
+        <h3 class="section-title">İçerik</h3>
+        <div class="grid2">
+          <div>
+            <label>Proje ön eki</label>
+            <input type="text" id="projectPrefix" />
+          </div>
+          <div>
+            <label>Kampanya</label>
+            <input type="text" id="campaign" />
+          </div>
+        </div>
+        <label>Hedef kitle</label>
+        <select id="audience">
+          <option value="consumer">Kahve müşterisi (B2C)</option>
+          <option value="owner">Kafe sahibi (B2B)</option>
+        </select>
+        <div class="grid2">
+          <div>
+            <label>Klip sayısı</label>
+            <input type="number" id="shotCount" min="2" max="8" />
+          </div>
+          <div>
+            <label>Klip süresi (sn)</label>
+            <input type="number" id="shotSeconds" min="4" max="10" />
+          </div>
+        </div>
+        <label>Hook yönü (opsiyonel)</label>
+        <input type="text" id="hookBrief" placeholder="ör. kağıt kart kaybetme üzerinden" />
+        <label>Ek not (opsiyonel)</label>
+        <textarea id="extraNotes" rows="2"></textarea>
+
+        <h3 class="section-title">Otomasyon</h3>
+        <label>Çalışma modu</label>
+        <select id="autonomy">
+          <option value="assisted">Yarı otomatik (önerilen) — kritik noktalarda sorar</option>
+          <option value="auto">Otomatik — senaryo/plan onayı sormaz</option>
+          <option value="manual">Manuel — sadece prompt hazırlar</option>
+        </select>
+        <label class="check"><input type="checkbox" id="autoApproveInFlow" /> Flow'un üretim onayını eklenti versin</label>
+        <label class="check"><input type="checkbox" id="askChatGptOnStuck" /> Takılınca ChatGPT ile konuş</label>
+        <label class="check"><input type="checkbox" id="newChatPerRun" /> Her üretimde yeni ChatGPT sohbeti aç</label>
+        <div class="grid2">
+          <div>
+            <label>Video zaman aşımı (dk)</label>
+            <input type="number" id="videoTimeoutMin" min="2" max="60" />
+          </div>
+          <div>
+            <label>Görüntü zaman aşımı (dk)</label>
+            <input type="number" id="imageTimeoutMin" min="1" max="30" />
+          </div>
+        </div>
+
+        <button id="btnSaveSettings" class="btn primary wide">Ayarları kaydet</button>
+      </section>
+
+      <!-- SEÇİCİLER -->
+      <section class="panel" id="tab-selectors">
+        <p class="hint">
+          Google Flow arayüzü değişirse eklenti bir düğmeyi bulamayabilir. Buradan
+          <b>Öğret</b>'e basıp Flow sekmesinde doğru öğeyi tıklarsan eklenti onu kalıcı olarak öğrenir.
+        </p>
+        <div class="row gap">
+          <button id="btnProbe" class="btn">Flow arayüzünü tara</button>
+          <button id="btnClearSelectors" class="btn ghost">Öğrenilenleri sil</button>
+        </div>
+        <div id="probeResult" class="probe"></div>
+        <div id="selectorList" class="selectors"></div>
+      </section>
+
+      <!-- LOG -->
+      <section class="panel" id="tab-logs">
+        <div class="row gap">
+          <button id="btnClearLogs" class="btn ghost">Logu temizle</button>
+          <button id="btnRefresh" class="btn ghost">Yenile</button>
+        </div>
+        <div id="logList" class="logs"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="../common/constants.js"></script>
+    <script src="../common/util.js"></script>
+    <script src="../common/store.js"></script>
+    <script src="../common/prompts.js"></script>
+    <script src="../common/shotplan.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

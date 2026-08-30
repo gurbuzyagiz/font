@@ -1,0 +1,108 @@
+/* Çentik UGC Studio — sayfa üstü kaplama stilleri */
+.centik-picker-box {
+  position: fixed;
+  z-index: 2147483646;
+  pointer-events: none;
+  border: 2px solid #cefb74;
+  background: rgba(206, 251, 116, 0.16);
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px rgba(20, 18, 28, 0.35);
+  transition: all 60ms linear;
+}
+
+.centik-banner {
+  position: fixed;
+  z-index: 2147483647;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #14121c;
+  color: #cefb74;
+  font: 600 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #cefb74;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.centik-toast {
+  position: fixed;
+  z-index: 2147483647;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #14121c;
+  color: #f4f4f6;
+  font: 500 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border-left: 4px solid #cefb74;
+  max-width: min(560px, 90vw);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Flow sayfasındaki durum rozeti */
+#centik-hud {
+  position: fixed;
+  z-index: 2147483645;
+  right: 16px;
+  bottom: 16px;
+  width: 268px;
+  background: #14121c;
+  color: #f4f4f6;
+  border: 1px solid rgba(206, 251, 116, 0.35);
+  border-radius: 14px;
+  font: 500 12px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+#centik-hud .centik-hud-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(206, 251, 116, 0.1);
+  border-bottom: 1px solid rgba(206, 251, 116, 0.2);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#centik-hud .centik-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cefb74;
+  flex: none;
+}
+
+#centik-hud .centik-hud-body {
+  padding: 10px 12px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+#centik-hud .centik-hud-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+#centik-hud .centik-hud-row span:first-child {
+  color: rgba(244, 244, 246, 0.62);
+}
+
+#centik-hud .centik-hud-foot {
+  padding: 8px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(244, 244, 246, 0.6);
+  font-size: 11px;
+}
+
+#centik-hud.centik-hud-collapsed .centik-hud-body,
+#centik-hud.centik-hud-collapsed .centik-hud-foot {
+  display: none;
+}
